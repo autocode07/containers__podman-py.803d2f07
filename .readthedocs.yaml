@@ -1,0 +1,15 @@
+version: 2
+
+formats:
+  - pdf
+  - epub
+
+python:
+  version: "3.6"
+  install:
+    - requirements: requirements.txt
+
+sphinx:
+  configuration: docs/source/conf.py
+  fail_on_warning: true
+
