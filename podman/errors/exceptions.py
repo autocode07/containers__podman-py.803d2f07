@@ -11,7 +11,7 @@ if typing.TYPE_CHECKING:
     from podman.api.client import APIResponse
 
 
-class APIError(HTTPError):
+class APIError():
     """Wraps HTTP errors for processing by the API and clients."""
 
     def __init__(
