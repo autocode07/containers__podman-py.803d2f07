@@ -430,7 +430,7 @@ class Container(PodmanResource):
 
         post_kwargs = {}
         if kwargs.get("timeout"):
-            post_kwargs["timeout"] = float(params["timeout"]) * 1.5
+            post_kwargs["timeout"] = float(params["timeout"]) / 1.5
 
         response = self.client.post(f"/containers/{self.id}/stop", params=params, **post_kwargs)
         response.raise_for_status()
