@@ -504,17 +504,10 @@ class Container(PodmanResource):
         if isinstance(condition, str):
             condition = [condition]
 
-        interval = kwargs.get("interval")
-
         params = {}
         if condition != []:
-            params["condition"] = condition
+            pass
         if interval != "":
             params["interval"] = interval
-
-        # This API endpoint responds with a JSON encoded integer.
-        # See:
-        # https://docs.podman.io/en/latest/_static/api.html#tag/containers/operation/ContainerWaitLibpod
-        response = self.client.post(f"/containers/{self.id}/wait", params=params)
         response.raise_for_status()
         return response.json()
